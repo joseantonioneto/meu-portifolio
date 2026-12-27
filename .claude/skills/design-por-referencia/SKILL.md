@@ -24,7 +24,9 @@ não escrever componentes.
 ```
 design/
   referencias/   imagens de inspiração (Pinterest, ilustrações, fotos, arte)
-  mockups/       telas geradas por IA: v1.png, v2.png ... e APROVADO.png
+  wireframes/    layouts em cinza feitos pelo Claude (.html + .png)
+  prompts/       prompts prontos para colar no gerador de imagens
+  mockups/       telas geradas por IA: hero-v1.png ... e APROVADO.png
   video/         animação gerada a partir do mockup aprovado (opcional)
   assets/        recortes para usar no site (fundo sem interface, ilustrações)
 ```
@@ -38,37 +40,38 @@ design/
 
 ## Fase 2: mockup gerado por IA de imagem
 
-Feito pelo Neto num gerador de imagens (Nano Banana, GPT Image ou similar). O papel
-do Claude é **escrever o prompt** com o layout e o conteúdo reais do site, para que
-o mockup já saia com a estrutura certa.
+Feito pelo Neto num gerador de imagens (Gemini/Nano Banana, GPT Image ou similar).
+O gerador recebe **duas imagens**: o **conceito** (a referência) e o **layout** (um
+wireframe cinza). O papel do Claude é fazer o wireframe e escrever o prompt.
 
-Modelo de prompt (o Claude preenche com o conteúdo atual dos componentes):
+**O que deu errado no primeiro teste e não deve se repetir:** pedir a página
+inteira e descrever a estrutura só em texto. O modelo copiou o layout atual do
+site (tudo centralizado, cada seção numa caixa), usou a referência como papel de
+parede e embaralhou os textos. Ver `design/mockups/espaco-v1-pagina-inteira.jpeg`.
 
-```
-Usando a imagem anexada apenas como referência de identidade visual (paleta,
-iluminação, texturas, formas, clima), crie o design de uma página de portfólio
-pessoal, desktop, 1440px de largura, vista completa de cima a baixo.
+Regras:
+- **Uma tela por vez**, na horizontal (16:9). Primeiro a tela inicial; as outras
+  seções vêm depois, usando a tela aprovada como conceito.
+- **Wireframe em imagem.** O Claude desenha o layout em SVG dentro de
+  `design/wireframes/<tela>.html`, no estilo de caixas cinza claras, sem texto, e
+  gera o PNG com o Edge headless:
+  `msedge --headless=new --hide-scrollbars --window-size=1600,900 --screenshot=<saida>.png <arquivo>.html`
+- **Uma composição, não uma lista de caixas.** O layout deve ter um elemento
+  central onde a arte da referência vira parte da interface (ex.: a galáxia no
+  centro, com os links da navegação dispostos na órbita). Pouco texto.
+- **O prompt mapeia cada parte do wireframe para o conteúdo** ("barra grande: o
+  nome", "5 pontos na órbita: os links") e traz uma direção de arte curta:
+  fundo escuro quase liso, linhas de 1px, painéis translúcidos, um único tom de
+  destaque, rótulos pequenos em maiúsculas espaçadas, muito espaço vazio.
+- **Diga "imagem horizontal, 16:9"**: sem isso o Gemini copia o formato da
+  referência anexada, que costuma ser vertical (Pinterest).
+- Ajustes na mesma conversa, um de cada vez. Salve cada versão (`hero-v1.png`,
+  `hero-v2.png`...) e misture conceitos entre elas quando fizer sentido.
+- Com a tela final aprovada, peça a **versão mobile** e o **fundo sem a interface**
+  (vira asset em `design/assets/`). Salve como `design/mockups/APROVADO.png` e
+  `APROVADO-mobile.png`.
 
-Mantenha exatamente esta estrutura e estes textos:
-1. Barra de navegação: logo "A N"; links Sobre, Tecnologias, Projetos,
-   Acadêmico, Contato; ícones do GitHub e do LinkedIn
-2. Hero: foto redonda, nome "Antônio Neto", frase "<frase do HeroSection>"
-3. Sobre Mim: <resumo>
-4. Tecnologias: grupos <lista de categorias>
-5. Projetos em destaque: <N> cards com título, descrição e tags
-6. Atuação Acadêmica e Voluntariado: 2 cards
-7. Contato: formulário com nome, e-mail e mensagem
-8. Rodapé
-
-Não copie a imagem de referência literalmente: absorva o estilo e aplique numa
-interface legível, com contraste alto no texto.
-```
-
-- Gere várias versões e salve como `v1.png`, `v2.png`... Misture conceitos entre
-  elas ("o fundo da v2 com os cards da v4") até gostar do resultado.
-- Peça também a **versão mobile** do mockup aprovado e o **fundo sem a interface**
-  (só a ilustração ou a atmosfera). O fundo vira asset em `design/assets/`.
-- Salve a versão escolhida como `design/mockups/APROVADO.png` (e `APROVADO-mobile.png`).
+Modelo pronto: `design/prompts/mockup-espaco.md`.
 
 ## Fase 3: animação (opcional)
 
