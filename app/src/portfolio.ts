@@ -28,10 +28,10 @@ export const awards = [
   {
     id: "onerequest",
     name: "OneRequest",
-    subject: "Automação bancária",
+    subject: "Gestão de solicitações",
     year: 2025,
     medal: "Bronze",
-    detail: "Desenvolvi com a equipe da MDR Advocacia uma solução que reúne solicitações de assessoria jurídica de um portal bancário. A coleta automatizada e a integração via API permitem acompanhar prazos e distribuir tarefas em um só painel.",
+    detail: "Desenvolvi com a equipe da MDR Advocacia o OneRequest, que reúne as solicitações de assessoria jurídica enviadas pela plataforma de um cliente. A coleta automatizada e a integração via API permitem acompanhar prazos e distribuir tarefas em um só painel.",
     result: "Bronze em Tecnologia no Prêmio Análise DNA+Fenalaw 2025.",
     href: "https://mdradvocacia.com/premios",
     link: "Ver premiação da MDR",
