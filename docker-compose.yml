@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    container_name: neto-site
+    ports:
+      - "3000:3000"
+    volumes:
+      # O código do Windows é espelhado no container: salvou, atualizou.
+      - .:/app
+      # node_modules e .next ficam só no container (não misturam com os do Windows).
+      - /app/node_modules
+      - /app/.next
+    environment:
+      # Pastas do Windows não avisam o Linux quando um arquivo muda;
+      # o polling faz o Next.js perceber as alterações.
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true

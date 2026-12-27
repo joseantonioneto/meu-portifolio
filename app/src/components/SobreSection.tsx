@@ -1,36 +1,17 @@
-// src/components/SobreSection.tsx
-import React from 'react'
-
-export const SobreSection = () => {
+export function SobreSection() {
   return (
-    <section
-      id="sobre"
-      
-      className="my-24 rounded-lg bg-gray-900/50 p-8 shadow-lg md:p-12"
-    >
-      <h2 className="text-3xl font-bold text-center mb-8">Sobre Mim</h2>
-      <p className="text-lg text-gray-300 leading-relaxed max-w-3xl mx-auto">
-        Mais conhecido como Neto, sou formado em Análise e Desenvolvimento de Sistemas pela UFCA, tenho 27 anos, sou natural de
-        São Paulo-SP e atualmente residente em Natal-RN.
-        <br />
-        <br />
-        Desde dezembro de 2024, atuo como{' '}
-        <strong className="text-blue-400">
-          Desenvolvedor Fullstack na MDR Advocacia
-        </strong>
-        , onde atuo na criação de sistemas internos que otimizam processos e
-        integram dados. Paralelamente, sou{' '}
-        <strong className="text-blue-400">
-          Pesquisador convidado no Programa Eficiência
-        </strong>{' '}
-        e membro ativo do grupo de pesquisa{' '}
-        <strong className="text-blue-400">GESID</strong>.
-        <br />
-        <br />
-        Desde criança acredito que o voluntariado é parte essencial para tudo na vida, e por isso
-        participo do <strong className="text-blue-400">PROEIDI</strong>, um
-        projeto de inclusão digital para idosos.
-      </p>
+    <section id="sobre" className="shell section split">
+      <h2>Sobre mim</h2>
+      <div className="about">
+        <p>Sou o Neto, desenvolvedor full stack na <strong>MDR Advocacia</strong>. Trabalho com equipes jurídicas para entender como elas organizam o dia a dia e transformar tarefas manuais em software.</p>
+        <p>
+          Sou formado em Análise e Desenvolvimento de Sistemas pela UFCA. Também sou pesquisador convidado no{" "}
+          <a href="https://www.instagram.com/programa.eficiencia/" target="_blank" rel="noopener noreferrer">Programa Eficiência</a>{" "}
+          e integro o <a href="https://gesid.github.io/" target="_blank" rel="noopener noreferrer">GESID</a>. Até 2026, participei do{" "}
+          <a href="https://www.instagram.com/proeidi/" target="_blank" rel="noopener noreferrer">PROEIDI</a>, projeto de inclusão digital para pessoas idosas.
+        </p>
+        <p className="stack">Python · PHP · Laravel · React · Next.js · PostgreSQL · Docker</p>
+      </div>
     </section>
   )
 }

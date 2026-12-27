@@ -1,11 +1,16 @@
-// src/components/Footer.tsx
-import React from 'react'
+import { FiArrowUp } from "react-icons/fi"
+import { email, github, linkedin } from "../portfolio"
 
-export const Footer = () => {
-    return (
-        <footer className="text-center text-gray-500 py-12 border-t border-gray-700 mt-16">
-            <p>&copy; {new Date().getFullYear()} Antônio Neto. Feito com Next.js e Tailwind CSS.</p>
-            <p className="mt-2">Natal-RN, Brasil</p>
-        </footer>
-    )
+export function Footer() {
+  return (
+    <footer className="shell">
+      <span>© {new Date().getFullYear()} Antônio Neto</span>
+      <div className="links">
+        <a href={"mailto:" + email}>E-mail</a>
+        <a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <a href="#inicio" aria-label="Voltar ao início"><FiArrowUp aria-hidden /></a>
+    </footer>
+  )
 }
